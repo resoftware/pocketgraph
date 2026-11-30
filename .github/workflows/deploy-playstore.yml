@@ -5,9 +5,19 @@ on:
     branches: ["main"]
     paths:
       - "Xamarin.Neo4j/**"
+      # iOS-only and test files don't change the AAB.
+      - "!Xamarin.Neo4j/Xamarin.Neo4j/Xamarin.Neo4j.iOS/**"
+      - "!Xamarin.Neo4j/Xamarin.Neo4j/Xamarin.Neo4j.Tests/**"
+      - "!Xamarin.Neo4j/Xamarin.Neo4j/Xamarin.Neo4j.IntegrationTests/**"
   release:
     types: [published]
   workflow_dispatch:
+
+# A newer push supersedes a deploy that is still building: only the latest
+# commit needs to reach the store.
+concurrency:
+  group: deploy-playstore
+  cancel-in-progress: true
 
 jobs:
   build-and-deploy:
