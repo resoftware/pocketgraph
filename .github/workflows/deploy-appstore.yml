@@ -5,9 +5,21 @@ on:
     branches: ["main"]
     paths:
       - "Xamarin.Neo4j/**"
+      # Android-only, Play Store and test files don't change the IPA (macOS minutes
+      # are billed 10x).
+      - "!Xamarin.Neo4j/Xamarin.Neo4j/Xamarin.Neo4j.Android/**"
+      - "!Xamarin.Neo4j/Xamarin.Neo4j/Xamarin.Neo4j.Tests/**"
+      - "!Xamarin.Neo4j/Xamarin.Neo4j/Xamarin.Neo4j.IntegrationTests/**"
+      - "!Xamarin.Neo4j/distribution/**"
   release:
     types: [published]
   workflow_dispatch:
+
+# A newer push supersedes a deploy that is still building: only the latest
+# commit needs to reach the store.
+concurrency:
+  group: deploy-appstore
+  cancel-in-progress: true
 
 jobs:
   build-and-deploy:
