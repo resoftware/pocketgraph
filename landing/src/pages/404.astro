@@ -1,0 +1,59 @@
+---
+// Without a 404.html Cloudflare Pages serves the homepage with status 200 for every unknown URL.
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page not found — PocketGraph</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+<main>
+  <p class="label">// 404</p>
+  <h1>Page not found</h1>
+  <p>This page does not exist or has moved.</p>
+  <p><a href="/">Back to PocketGraph</a></p>
+</main>
+</body>
+</html>
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0c0c0c;
+    color: #aaaaaa;
+    font-family: 'Syne', sans-serif;
+    line-height: 1.75;
+  }
+  main {
+    min-height: 100vh;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+  .label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: #9a9a9a;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    color: #fff;
+  }
+  a { color: #e8e8e8; text-underline-offset: 3px; }
+  a:hover { color: #fff; }
+</style>
